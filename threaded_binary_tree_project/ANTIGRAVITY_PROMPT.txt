@@ -1,0 +1,28 @@
+Act as an expert C programmer and data structures tutor. Build a complete project called Inorder Threaded Binary Tree for Environmental Monitoring.
+
+Use C programming and Data Structures.
+
+Requirements:
+
+1. Create a binary tree with root 40 and the following structure:
+   - 40 has children 20 and 60.
+   - 20 has children 10 and 30.
+   - 60 has left child 50.
+2. Convert it into a fully inorder-threaded binary tree.
+3. Implement the inorder successor function.
+4. Traverse without recursion and without an auxiliary stack.
+5. Print all child links and thread links.
+6. Display the sorted output: 10, 20, 30, 40, 50, 60.
+7. Explain how threading reduces NULL pointers and can reduce CPU overhead and energy consumption.
+8. Write clean, well-commented C11 code.
+9. Create these files:
+   - threaded_tree.c
+   - README.md
+   - ANTIGRAVITY_PROMPT.txt
+10. Save everything inside a folder named threaded_binary_tree_project in my selected workspace.
+11. Compile and execute the code. Fix errors if any.
+12. Help me connect the project to my GitHub repository.
+13. Explain Git initialization, adding files, committing, and pushing to GitHub.
+14. Never overwrite existing files or Git repositories without permission.
+
+Provide the complete working project and instructions for running it on Windows.

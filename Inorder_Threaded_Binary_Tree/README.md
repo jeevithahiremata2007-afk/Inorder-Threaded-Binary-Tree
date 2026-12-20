@@ -134,6 +134,7 @@ NODE *inorderSuccessor(NODE *ptr)
 
 ## Technologies Used
 
+- **C (C11 / GCC on Windows)** — Standalone console implementation (`c_implementation/threaded_tree.c`) with zero recursion and zero auxiliary stack during threaded traversal
 - **HTML5** — Semantic structure and accessible controls
 - **CSS3** — Responsive dark-navy academic dashboard, grid/flex layouts, CSS animations
 - **Vanilla JavaScript (ES6+)** — Real threaded binary tree implementation, pointer table generation, SVG rendering, and interactive step-by-step traversal engine
@@ -165,13 +166,78 @@ Inorder_Threaded_Binary_Tree/
 ├── script.js
 ├── README.md
 │
-└── assets/
-    └── iot-node.svg
+├── assets/
+│   └── iot-node.svg
+│
+└── c_implementation/
+    └── threaded_tree.c
 ```
 
 ---
 
-## How to Run the Application
+## C Implementation (Compile & Run on Windows)
+
+A standalone, well-commented C source file is provided in **`c_implementation/threaded_tree.c`**. It constructs the exact 6-node binary tree, converts it into a doubly inorder-threaded binary tree, displays the pointer table with `ltag`/`rtag` flags and threads, performs inorder traversal without recursion or an auxiliary stack, demonstrates `inorderSuccessor()` for nodes **20**, **30**, and **40**, prints the NULL pointer reduction summary, and frees allocated memory cleanly.
+
+### Prerequisites
+
+- **GCC** installed and available on your Windows `PATH` (e.g., MinGW-w64 / MSYS2).
+
+### Compilation & Execution Steps
+
+1. Open PowerShell or Command Prompt and navigate to the `c_implementation` folder:
+
+   ```powershell
+   cd c_implementation
+   ```
+
+2. Compile the program with GCC:
+
+   ```powershell
+   gcc threaded_tree.c -o threaded_tree.exe
+   ```
+
+3. Execute the compiled program:
+
+   ```powershell
+   .\threaded_tree.exe
+   ```
+
+### Expected C Console Output
+
+```text
++------+--------------+------+---------------+------+------------------------------------------+
+| Node | Left Pointer | ltag | Right Pointer | rtag | Link Meaning                             |
++------+--------------+------+---------------+------+------------------------------------------+
+|   10 |         NULL |    1 |            20 |    1 | L: NULL (first)  | R: succ thread        |
+|   20 |           10 |    0 |            30 |    0 | L: child         | R: child              |
+|   30 |           20 |    1 |            40 |    1 | L: pred thread   | R: succ thread        |
+|   40 |           20 |    0 |            50 |    0 | L: child         | R: child              |
+|   50 |           40 |    1 |            60 |    0 | L: pred thread   | R: child              |
+|   60 |           50 |    1 |          NULL |    1 | L: pred thread   | R: NULL (last)        |
++------+--------------+------+---------------+------+------------------------------------------+
+
+Inorder Traversal (no recursion, no auxiliary stack):
+  10 20 30 40 50 60
+  Auxiliary stack used : 0
+  Recursive calls used : 0
+
+Inorder Successor Examples:
+  Node 20 (rtag = 0): go to right child (30), then leftmost (ltag == 0) -> successor = 30.
+  Node 30 (rtag = 1): follow right thread directly -> successor = 40.
+  Node 40 (rtag = 0): go to right child (50), then leftmost (ltag == 0) -> successor = 50.
+
+NULL Pointer Reduction Summary:
+  Total nodes                  : 6
+  Total child pointer fields   : 12
+  Ordinary tree NULL pointers  : 7
+  Reused NULL pointers (thread): 5
+  Remaining NULL pointers      : 2 (10->left and 60->right)
+```
+
+---
+
+## How to Run the Web Application
 
 1. Open the `Inorder_Threaded_Binary_Tree` folder.
 2. Double-click **`index.html`** to open it directly in any modern web browser (Chrome, Edge, Firefox, Safari).

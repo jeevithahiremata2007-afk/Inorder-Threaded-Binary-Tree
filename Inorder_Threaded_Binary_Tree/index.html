@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive academic mini-project demonstrating an Inorder Threaded Binary Tree for low-power IoT nodes (Data Structures, CO4, Bloom's L4, SDG 7)." />
+  <title>Inorder Threaded Binary Tree for Low-Power IoT Nodes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Inorder Threaded Binary Tree Home">
+        <span class="brand-mark" aria-hidden="true">ITBT</span>
+        <span class="brand-text">
+          <strong>Threaded Tree Lab</strong>
+          <small>CO4 &bull; L4 &bull; SDG 7</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#overview" class="nav-link">Overview</a>
+        <a href="#visualization" class="nav-link">Tree</a>
+        <a href="#pointer-table" class="nav-link">Table</a>
+        <a href="#successor" class="nav-link">Successor</a>
+        <a href="#traversal" class="nav-link">Traversal</a>
+        <a href="#null-reduction" class="nav-link">NULL Reduction</a>
+        <a href="#energy-efficiency" class="nav-link">Energy</a>
+        <a href="#sdg7" class="nav-link">SDG 7</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME / HERO SECTION -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge-row" aria-label="Academic metadata">
+            <span class="badge badge-cyan">Data Structures</span>
+            <span class="badge badge-green">CO4</span>
+            <span class="badge badge-slate">Bloom's L4 (Analyze)</span>
+            <span class="badge badge-emerald">SDG 7: Clean Energy</span>
+          </div>
+
+          <h1 class="hero-title">
+            Inorder Threaded Binary Tree for
+            <span class="gradient-text">Low-Power IoT Nodes</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            An interactive Data Structures dashboard showing how replacing unused
+            <code>NULL</code> child pointers with inorder threads enables binary tree traversal
+            with <strong>zero recursion</strong> and <strong>zero auxiliary stack</strong> — ideal
+            for analyzing memory and traversal efficiency in battery-powered IoT devices.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#visualization" class="btn btn-primary">Explore Tree Diagram</a>
+            <a href="#traversal" class="btn btn-secondary">Launch Traversal Studio</a>
+          </div>
+
+          <div class="hero-stats" id="heroStats">
+            <div class="stat-pill">
+              <span class="stat-value">6</span>
+              <span class="stat-label">Tree Nodes</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value text-green" id="heroReusedStat">5</span>
+              <span class="stat-label">NULLs Reused</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-value text-cyan">0</span>
+              <span class="stat-label">Stack &amp; Recursion</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="visual-frame">
+            <img src="assets/iot-node.svg" alt="Illustration of a low-power solar IoT node displaying a threaded binary tree" width="480" height="380" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROJECT OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 02</span>
+          <h2>Project Overview</h2>
+          <p>
+            Understanding how inorder threading converts wasted pointer space into direct
+            predecessor and successor links without changing the logical shape of the tree.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <article class="card">
+            <div class="card-icon icon-cyan" aria-hidden="true">(a)</div>
+            <h3>Threading &amp; Visualization</h3>
+            <p>
+              Converts the 6-node binary tree (<code>40, 20, 50, 10, 30, 60</code>) into a
+              <strong>doubly inorder-threaded binary tree</strong> and visually distinguishes solid
+              child links from dashed green predecessor and dashed cyan successor threads.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon icon-green" aria-hidden="true">(b)</div>
+            <h3>Inorder Successor Logic</h3>
+            <p>
+              Implements and explains the exact C and JavaScript <code>inorderSuccessor()</code>
+              function using <code>ltag</code> and <code>rtag</code> flags to advance directly from
+              one node to the next in sorted order: <code>10 → 20 → 30 → 40 → 50 → 60</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon icon-emerald" aria-hidden="true">(c)</div>
+            <h3>NULL Reduction &amp; IoT</h3>
+            <p>
+              Analyzes how <strong>5 of 7</strong> <code>NULL</code> pointers are reused as thread
+              links, eliminating stack and recursion overhead for low-power environmental monitoring
+              IoT devices aligned with <strong>SDG 7</strong>.
+            </p>
+          </article>
+        </div>
+
+        <div class="rules-banner card">
+          <div class="rules-col">
+            <h3>Exact Binary Tree Construction</h3>
+            <pre class="ascii-tree" aria-label="ASCII diagram of the binary tree">                 40
+               /    \
+             20      50
+            /  \       \
+           10   30      60</pre>
+            <p class="sequence-inline">
+              Inorder sequence:
+              <strong>10 → 20 → 30 → 40 → 50 → 60</strong>
+            </p>
+          </div>
+          <div class="rules-col">
+            <h3>Doubly Inorder-Threading Rules</h3>
+            <ul class="check-list">
+              <li><span class="dot dot-green"></span> Missing left child points to the <strong>inorder predecessor</strong> (<code>ltag = 1</code>).</li>
+              <li><span class="dot dot-cyan"></span> Missing right child points to the <strong>inorder successor</strong> (<code>rtag = 1</code>).</li>
+              <li><span class="dot dot-slate"></span> Real child links always keep <code>ltag = 0</code> or <code>rtag = 0</code>.</li>
+              <li><span class="dot dot-amber"></span> First node (<code>10</code>) keeps <code>left = NULL</code>; last node (<code>60</code>) keeps <code>right = NULL</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BINARY TREE VISUALIZATION -->
+    <section class="section section-alt" id="visualization">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 03</span>
+          <h2>Binary Tree Visualization</h2>
+          <p>
+            Toggle between ordinary and threaded views, show or hide thread arrows, inspect pointer
+            tags, or click any node to highlight its links and pointer table row.
+          </p>
+        </div>
+
+        <div class="viz-layout">
+          <div class="card viz-card">
+            <!-- Toolbar Controls -->
+            <div class="viz-toolbar" role="toolbar" aria-label="Tree visualization controls">
+              <div class="segmented-control" role="group" aria-label="Tree view mode">
+                <button type="button" class="seg-btn active" id="viewThreadedBtn" data-view="threaded" aria-pressed="true">
+                  Threaded View
+                </button>
+                <button type="button" class="seg-btn" id="viewOrdinaryBtn" data-view="ordinary" aria-pressed="false">
+                  Ordinary View
+                </button>
+              </div>
+
+              <div class="toggle-group">
+                <label class="switch-label">
+                  <input type="checkbox" id="toggleThreads" checked />
+                  <span>Show Thread Links</span>
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="toggleTags" checked />
+                  <span>Show Pointer Tags</span>
+                </label>
+                <label class="switch-label">
+                  <input type="checkbox" id="toggleLabels" checked />
+                  <span>Pointer Labels</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Main SVG Canvas -->
+            <div class="svg-wrapper">
+              <svg id="mainTreeSvg" class="tree-svg" viewBox="0 0 940 465" role="img" aria-label="Interactive SVG diagram of the binary tree"></svg>
+            </div>
+
+            <!-- Legend -->
+            <div class="legend" aria-label="Diagram legend">
+              <div class="legend-item">
+                <span class="legend-swatch swatch-root"></span>
+                <span>Root Node (40)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-line line-child"></span>
+                <span>Child Pointer (tag = 0)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-line line-pred"></span>
+                <span>Predecessor Thread (ltag = 1)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-line line-succ"></span>
+                <span>Successor Thread (rtag = 1)</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-swatch swatch-null"></span>
+                <span>NULL Pointer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Node Inspector -->
+          <aside class="card inspector-card" aria-live="polite">
+            <div class="inspector-header">
+              <h3>Node Inspector</h3>
+              <span class="badge badge-cyan" id="inspectorViewBadge">Threaded</span>
+            </div>
+            <p class="inspector-hint">Click any node in the diagram (or a row in the pointer table) to examine its fields.</p>
+
+            <div class="inspector-body" id="nodeInspector">
+              <!-- Populated dynamically by script.js -->
+            </div>
+
+            <div class="inspector-quick-select">
+              <span class="quick-label">Quick Select:</span>
+              <div class="chip-row" id="quickNodeChips">
+                <button type="button" class="node-chip" data-node="10">10</button>
+                <button type="button" class="node-chip" data-node="20">20</button>
+                <button type="button" class="node-chip" data-node="30">30</button>
+                <button type="button" class="node-chip active" data-node="40">40</button>
+                <button type="button" class="node-chip" data-node="50">50</button>
+                <button type="button" class="node-chip" data-node="60">60</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THREAD POINTER TABLE -->
+    <section class="section" id="pointer-table">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 04</span>
+          <h2>Thread Pointer Table</h2>
+          <p>
+            Generated dynamically from the real JavaScript threaded binary tree via
+            <code>generatePointerTableData()</code>. A tag of <code>0</code> indicates a real child
+            pointer; a tag of <code>1</code> indicates a thread link.
+          </p>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table" id="pointerTable">
+              <thead>
+                <tr>
+                  <th>Node</th>
+                  <th>Left Pointer</th>
+                  <th><code>ltag</code></th>
+                  <th>Right Pointer</th>
+                  <th><code>rtag</code></th>
+                  <th>Pointer Summary</th>
+                </tr>
+              </thead>
+              <tbody id="pointerTableBody">
+                <!-- Populated dynamically by script.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-footer-note">
+            <span class="status-dot"></span>
+            <span id="pointerVerificationText">Verifying pointer table against threaded tree model...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INORDER SUCCESSOR FUNCTION -->
+    <section class="section section-alt" id="successor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 05</span>
+          <h2>Inorder Successor Function</h2>
+          <p>
+            The core function that locates the next node in inorder sequence using only
+            <code>rtag</code> and <code>ltag</code> — with zero recursion and zero stack frames.
+          </p>
+        </div>
+
+        <div class="successor-grid">
+          <!-- Exact C Program -->
+          <div class="card code-card">
+            <div class="code-header">
+              <span class="code-lang">C Implementation &mdash; inorder_successor.c</span>
+              <button type="button" class="btn-copy" id="copyCodeBtn" aria-label="Copy C code to clipboard">Copy Code</button>
+            </div>
+            <pre class="code-block" id="cCodeBlock"><code><span class="kw">typedef struct</span> node
+{
+    <span class="type">int</span> data;
+    <span class="kw">struct</span> node *left;
+    <span class="kw">struct</span> node *right;
+    <span class="type">int</span> ltag;
+    <span class="type">int</span> rtag;
+} <span class="type">NODE</span>;
+
+<span class="type">NODE</span> *<span class="fn">inorderSuccessor</span>(<span class="type">NODE</span> *ptr)
+{
+    <span class="kw">if</span> (ptr-&gt;rtag == <span class="num">1</span>)
+        <span class="kw">return</span> ptr-&gt;right;
+
+    ptr = ptr-&gt;right;
+
+    <span class="kw">while</span> (ptr-&gt;ltag == <span class="num">0</span>)
+        ptr = ptr-&gt;left;
+
+    <span class="kw">return</span> ptr;
+}</code></pre>
+          </div>
+
+          <!-- Line-by-Line Beginner Explanation -->
+          <div class="card explanation-card">
+            <h3>Line-by-Line Explanation</h3>
+            <div class="explain-list">
+              <div class="explain-item">
+                <code>typedef struct node { ... } NODE;</code>
+                <p>Defines a tree node storing the integer value (<code>data</code>), left and right pointers, and two integer tag flags (<code>ltag</code>, <code>rtag</code>).</p>
+              </div>
+              <div class="explain-item">
+                <code>NODE *inorderSuccessor(NODE *ptr)</code>
+                <p>Receives a pointer to the current node and returns a pointer to the node that comes immediately after it in inorder traversal.</p>
+              </div>
+              <div class="explain-item">
+                <code>if (ptr-&gt;rtag == 1) return ptr-&gt;right;</code>
+                <p><strong>Case 1 (Thread):</strong> When <code>rtag</code> is <code>1</code>, there is no real right child — <code>ptr-&gt;right</code> is already a thread pointing straight to the successor (or <code>NULL</code> for the last node).</p>
+              </div>
+              <div class="explain-item">
+                <code>ptr = ptr-&gt;right;</code>
+                <p><strong>Case 2 (Real Right Subtree):</strong> When <code>rtag</code> is <code>0</code>, the next inorder node lives inside the right subtree, so we step once into the right child.</p>
+              </div>
+              <div class="explain-item">
+                <code>while (ptr-&gt;ltag == 0) ptr = ptr-&gt;left;</code>
+                <p>Keeps walking left <em>only</em> while <code>left</code> is a real child pointer (<code>ltag == 0</code>), stopping as soon as a thread (<code>ltag == 1</code>) is encountered. That prevents accidentally following predecessor threads backward.</p>
+              </div>
+              <div class="explain-item">
+                <code>return ptr;</code>
+                <p>Returns the leftmost node in the right subtree — which is guaranteed to be the exact inorder successor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Worked Examples for 20, 30, 40 -->
+        <div class="examples-heading">
+          <h3>Worked Examples: Tracing Nodes 20, 30, and 40</h3>
+          <p>Computed directly using the live JavaScript <code>inorderSuccessor()</code> implementation.</p>
+        </div>
+        <div class="card-grid card-grid-3" id="successorExamplesGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE TRAVERSAL -->
+    <section class="section" id="traversal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 06</span>
+          <h2>Interactive Traversal</h2>
+          <p>
+            Step through the real threaded inorder traversal starting at the leftmost node
+            (<code>10</code>) and following <code>inorderSuccessor()</code> until <code>NULL</code>.
+          </p>
+        </div>
+
+        <div class="traversal-grid">
+          <!-- Live Synchronized Tree Canvas -->
+          <div class="card traversal-canvas-card">
+            <div class="canvas-topbar">
+              <span class="canvas-title">Live Threaded Traversal Path</span>
+              <span class="step-counter" id="stepCounter">Ready (Step 0 / 6)</span>
+            </div>
+            <div class="svg-wrapper">
+              <svg id="traversalTreeSvg" class="tree-svg" viewBox="0 0 940 465" role="img" aria-label="Animated traversal diagram of the threaded binary tree"></svg>
+            </div>
+            <div class="sequence-bar">
+              <span class="seq-label">Completed Traversal Sequence:</span>
+              <div class="seq-output" id="traversalSequenceOutput">
+                <span class="seq-placeholder">Press "Start Traversal" to begin...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls & Real-Time Metrics -->
+          <div class="card traversal-panel">
+            <h3>Traversal Controls</h3>
+            <div class="controls-grid">
+              <button type="button" class="btn btn-primary" id="btnStart">Start Traversal</button>
+              <button type="button" class="btn btn-secondary" id="btnNext" disabled>Next Step</button>
+              <button type="button" class="btn btn-secondary" id="btnPrev" disabled>Previous Step</button>
+              <button type="button" class="btn btn-accent" id="btnAutoPlay">Auto Play</button>
+              <button type="button" class="btn btn-warning" id="btnPause" disabled>Pause</button>
+              <button type="button" class="btn btn-outline" id="btnReset">Reset</button>
+            </div>
+
+            <!-- Live Status Cards -->
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">Current Node</span>
+                <span class="metric-value text-cyan" id="currentNodeVal">—</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Next Successor</span>
+                <span class="metric-value text-green" id="nextSuccessorVal">—</span>
+              </div>
+            </div>
+
+            <!-- Zero Overhead Indicators -->
+            <div class="overhead-indicators">
+              <div class="overhead-pill">
+                <span>Auxiliary stack used:</span>
+                <strong id="stackUsedVal">0</strong>
+              </div>
+              <div class="overhead-pill">
+                <span>Recursive calls used:</span>
+                <strong id="recursiveCallsVal">0</strong>
+              </div>
+            </div>
+
+            <!-- Current Step Explanation -->
+            <div class="step-detail-box" id="stepDetailBox" aria-live="polite">
+              <div class="step-detail-title" id="stepRuleLabel">Waiting to start</div>
+              <p id="stepExplanationText">
+                Starting from root <code>40</code>, follow real left child pointers (<code>ltag == 0</code>)
+                to reach the smallest inorder node <code>10</code>. Then repeatedly call
+                <code>inorderSuccessor()</code> until it returns <code>NULL</code>.
+              </p>
+            </div>
+
+            <!-- Step Trace History -->
+            <div class="trace-log-wrap">
+              <h4>Traversal Log</h4>
+              <ol class="trace-log" id="traceLog"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NULL POINTER REDUCTION -->
+    <section class="section section-alt" id="null-reduction">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 07</span>
+          <h2>NULL Pointer Reduction</h2>
+          <p>
+            Dynamic pointer-utilization analysis comparing the ordinary 6-node binary tree
+            against its doubly inorder-threaded counterpart.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-4" id="nullMetricsCards">
+          <!-- Dynamically populated by script.js -->
+        </div>
+
+        <div class="reduction-layout">
+          <div class="card">
+            <h3>Ordinary vs. Threaded Pointer Allocation</h3>
+            <p class="muted-text">
+              In any binary tree with <code>n</code> nodes there are <code>2n</code> child pointers
+              and <code>n + 1</code> unused <code>NULL</code> links. Here, <code>n = 6</code>, giving
+              <code>12</code> total pointer fields and <code>7</code> <code>NULL</code> pointers.
+            </p>
+
+            <div class="bar-chart" id="nullBarChart" aria-label="Bar chart comparing NULL pointer counts">
+              <!-- Populated dynamically by script.js -->
+            </div>
+
+            <div class="why-two-null">
+              <h4>Why do 2 pointers remain NULL?</h4>
+              <p>
+                <strong>Node 10 (left pointer = NULL, <code>ltag = 1</code>):</strong> Node 10 is
+                the very first node visited in inorder traversal, so it has no inorder predecessor.
+              </p>
+              <p>
+                <strong>Node 60 (right pointer = NULL, <code>rtag = 1</code>):</strong> Node 60 is
+                the very last node visited in inorder traversal, so it has no inorder successor.
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>All 12 Pointer Slots (Node × Left / Right)</h3>
+            <p class="muted-text">Every slot in the 6-node tree classified dynamically after threading.</p>
+            <div class="slot-matrix" id="slotMatrix">
+              <!-- Populated dynamically by script.js -->
+            </div>
+            <div class="slot-legend">
+              <span><i class="swatch-mini bg-child"></i> Real child (5)</span>
+              <span><i class="swatch-mini bg-thread"></i> Reused thread (5)</span>
+              <span><i class="swatch-mini bg-null"></i> Remaining NULL (2)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LOW-POWER IoT ENERGY EFFICIENCY -->
+    <section class="section" id="energy-efficiency">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 08</span>
+          <h2>Why Threaded Binary Trees Are Useful for Low-Power IoT Nodes</h2>
+          <p>
+            Architectural reasons why reusing <code>NULL</code> pointers and removing traversal
+            stack overhead is relevant to memory-constrained, battery-powered embedded devices.
+          </p>
+        </div>
+
+        <div class="card-grid card-grid-3">
+          <article class="card point-card">
+            <span class="point-num">01</span>
+            <h3>Ordinary Trees Contain NULL Pointers</h3>
+            <p>
+              In a standard linked binary tree, leaf nodes and single-child nodes store
+              <code>NULL</code> references (7 out of 12 pointers in this 6-node tree) that hold no
+              navigation information.
+            </p>
+          </article>
+
+          <article class="card point-card">
+            <span class="point-num">02</span>
+            <h3>Threading Reuses NULL Pointers</h3>
+            <p>
+              Inorder threading repurposes 5 of those 7 unused pointer slots to point directly to
+              predecessors and successors — adding only compact <code>ltag</code> and
+              <code>rtag</code> flags.
+            </p>
+          </article>
+
+          <article class="card point-card">
+            <span class="point-num">03</span>
+            <h3>No Recursion Required</h3>
+            <p>
+              Because each node can jump straight to its inorder successor via
+              <code>inorderSuccessor()</code>, the tree can be traversed with a simple iterative
+              <code>while</code> loop instead of recursive function calls.
+            </p>
+          </article>
+
+          <article class="card point-card">
+            <span class="point-num">04</span>
+            <h3>No Auxiliary Stack Required</h3>
+            <p>
+              Iterative ordinary traversal normally allocates an explicit stack whose size grows
+              with tree height. Threaded traversal keeps auxiliary traversal stack usage at
+              <strong>0</strong>.
+            </p>
+          </article>
+
+          <article class="card point-card">
+            <span class="point-num">05</span>
+            <h3>Lower Memory &amp; Traversal Overhead</h3>
+            <p>
+              Avoiding call-stack frames and auxiliary stack pushes/pops can reduce additional RAM
+              requirements and unnecessary control-flow overhead on microcontrollers with limited
+              on-chip memory.
+            </p>
+          </article>
+
+          <article class="card point-card">
+            <span class="point-num">06</span>
+            <h3>Suitability for Environmental Monitoring</h3>
+            <p>
+              Battery-powered environmental monitoring IoT devices (temperature, humidity, air
+              quality) often operate for long periods with minimal compute budgets, where leaner
+              data-structure traversal is advantageous.
+            </p>
+          </article>
+        </div>
+
+        <div class="card comparison-card">
+          <h3>Qualitative Comparison: Ordinary vs. Inorder Threaded Binary Tree</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Aspect</th>
+                  <th>Ordinary Binary Tree</th>
+                  <th>Inorder Threaded Binary Tree</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Traversal Method</strong></td>
+                  <td>Recursion or explicit stack</td>
+                  <td>Iterative via <code>inorderSuccessor()</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Auxiliary Stack Needed</strong></td>
+                  <td>Yes (up to tree height <em>h</em>)</td>
+                  <td class="text-green"><strong>No (0)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Recursive Calls Needed</strong></td>
+                  <td>Yes (when recursive)</td>
+                  <td class="text-green"><strong>No (0)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>NULL Pointers (this 6-node tree)</strong></td>
+                  <td>7 unused <code>NULL</code> pointers</td>
+                  <td class="text-cyan"><strong>2 remaining <code>NULL</code> pointers (5 reused)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Node Tag Overhead</strong></td>
+                  <td>None</td>
+                  <td><code>ltag</code> and <code>rtag</code> (1 bit each conceptually)</td>
+                </tr>
+                <tr>
+                  <td><strong>IoT Suitability Note</strong></td>
+                  <td>Call-stack growth on deep trees</td>
+                  <td>Predictable, stack-free traversal overhead</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="disclaimer-note">
+            <strong>Academic Note:</strong> This project analyzes algorithmic and pointer-level
+            efficiency qualitatively. It does <em>not</em> claim experimentally measured wattage or
+            specific battery-life saving percentages, since actual energy consumption depends on
+            hardware architecture, compiler optimizations, sleep duty cycles, and radio activity.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. SDG 7 CONNECTION -->
+    <section class="section section-alt" id="sdg7">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 09</span>
+          <h2>SDG 7 Connection: Affordable and Clean Energy</h2>
+          <p>
+            How fundamental Data Structures design choices connect to sustainable, low-power
+            environmental sensing and clean-energy infrastructure.
+          </p>
+        </div>
+
+        <div class="sdg-pipeline" aria-label="SDG 7 conceptual flow">
+          <div class="sdg-step card">
+            <span class="sdg-badge">Step 1</span>
+            <h3>Environmental Monitoring IoT</h3>
+            <p>Field sensors measure air quality, temperature, solar irradiance, and grid health on small batteries or energy harvesters.</p>
+          </div>
+          <div class="sdg-arrow" aria-hidden="true">→</div>
+          <div class="sdg-step card">
+            <span class="sdg-badge">Step 2</span>
+            <h3>Efficient Memory Usage</h3>
+            <p>Reusing <code>NULL</code> pointers as inorder threads and eliminating auxiliary traversal stacks reduces extra RAM pressure.</p>
+          </div>
+          <div class="sdg-arrow" aria-hidden="true">→</div>
+          <div class="sdg-step card">
+            <span class="sdg-badge">Step 3</span>
+            <h3>Reduced Processing</h3>
+            <p>Avoiding recursive function call overhead and repeated stack operations cuts unnecessary CPU instructions during traversal.</p>
+          </div>
+          <div class="sdg-arrow" aria-hidden="true">→</div>
+          <div class="sdg-step card">
+            <span class="sdg-badge">Step 4</span>
+            <h3>Energy-Efficient Computing</h3>
+            <p>Lean algorithms complement hardware sleep modes and power management for sustainable embedded operation.</p>
+          </div>
+          <div class="sdg-arrow" aria-hidden="true">→</div>
+          <div class="sdg-step card sdg-highlight">
+            <span class="sdg-badge badge-sdg">SDG 7</span>
+            <h3>Affordable &amp; Clean Energy</h3>
+            <p>Supports reliable, affordable monitoring nodes powered by clean solar/renewable sources in smart-energy ecosystems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. ABOUT PROJECT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 10</span>
+          <h2>About Project</h2>
+          <p>Course metadata, implementation stack, and verified project architecture.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>Academic Details</h3>
+            <dl class="meta-list">
+              <div>
+                <dt>Project Title</dt>
+                <dd>Inorder Threaded Binary Tree for Low-Power IoT Nodes</dd>
+              </div>
+              <div>
+                <dt>Subject</dt>
+                <dd>Data Structures</dd>
+              </div>
+              <div>
+                <dt>Course Outcome</dt>
+                <dd>CO4</dd>
+              </div>
+              <div>
+                <dt>Bloom's Taxonomy</dt>
+                <dd>L4 &mdash; Analyze</dd>
+              </div>
+              <div>
+                <dt>SDG Alignment</dt>
+                <dd>SDG 7: Affordable and Clean Energy</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="card">
+            <h3>Technical Architecture</h3>
+            <dl class="meta-list">
+              <div>
+                <dt>Frontend Stack</dt>
+                <dd>HTML5, CSS3, Vanilla JavaScript (ES6+), Inline SVG</dd>
+              </div>
+              <div>
+                <dt>Dependencies</dt>
+                <dd>None (runs 100% locally &amp; offline, zero APIs)</dd>
+              </div>
+              <div>
+                <dt>JS Functions</dt>
+                <dd><code>createNode()</code>, <code>buildTree()</code>, <code>convertToThreaded()</code>, <code>inorderSuccessor()</code>, <code>traverseInorderThreaded()</code>, <code>generatePointerTableData()</code></dd>
+              </div>
+              <div>
+                <dt>Project Files</dt>
+                <dd><code>index.html</code>, <code>style.css</code>, <code>script.js</code>, <code>README.md</code>, <code>assets/iot-node.svg</code></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>Inorder Threaded Binary Tree for Low-Power IoT Nodes</strong> &mdash; Data Structures Mini-Project (CO4 | Bloom's L4 | SDG 7)
+      </p>
+      <a href="#top" class="back-to-top">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
